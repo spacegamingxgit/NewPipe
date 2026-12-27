@@ -261,6 +261,7 @@ public class DownloadManagerService extends Service {
         switch (msg.what) {
             case MESSAGE_FINISHED:
                 notifyMediaScanner(mission.storage.getUri());
+                org.schabi.newpipe.youfreetube.Mp3Converter.onFinished(this, mission.storage);
                 notifyFinishedDownload(mission.storage.getName());
                 mManager.setFinished(mission);
                 handleConnectivityState(false);

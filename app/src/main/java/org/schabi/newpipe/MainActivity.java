@@ -172,6 +172,7 @@ public class MainActivity extends AppCompatActivity {
                 .getHeaderView(0));
         toolbarLayoutBinding = mainBinding.toolbarLayout;
         setContentView(mainBinding.getRoot());
+        mainBinding.yftBottomBar.setup(this, mainBinding.fragmentPlayerHolder);
 
         if (getSupportFragmentManager().getBackStackEntryCount() == 0) {
             initFragments();

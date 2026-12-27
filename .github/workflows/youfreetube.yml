@@ -25,8 +25,24 @@ jobs:
           path: ~/.android/debug.keystore
           key: youfreetube-debug-keystore-v1
       - name: Build APK
-        run: ./gradlew assembleContinuous --stacktrace -DskipFormatKtlint
+        env:
+          YFT_KEYSTORE: ${{ secrets.YFT_KEYSTORE }}
+        run: |
+          # Without the original key, build a separate test app instead of an update
+          ID=app.youfreetube.next
+          if [ -n "$YFT_KEYSTORE" ]; then ID=app.youfreetube; fi
+          ./gradlew assembleContinuous --stacktrace -DskipFormatKtlint -DyoufreetubeId=$ID
+          mkdir -p out
+          APK=$(ls app/build/outputs/apk/continuous/*.apk | head -1)
+          if [ -n "$YFT_KEYSTORE" ]; then
+            echo "$YFT_KEYSTORE" | base64 -d > "$RUNNER_TEMP/yft.jks"
+            SIGNER=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner
+            $SIGNER sign --ks "$RUNNER_TEMP/yft.jks" --ks-pass pass:youfreetube --out out/YouFreeTube-update.apk "$APK"
+            rm "$RUNNER_TEMP/yft.jks" out/*.idsig 2>/dev/null || true
+          else
+            cp "$APK" out/YouFreeTube-test.apk
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: YouFreeTube
-          path: app/build/outputs/apk/continuous/*.apk
+          path: out/*.apk

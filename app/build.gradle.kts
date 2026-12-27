@@ -40,8 +40,8 @@ configure<ApplicationExtension> {
     namespace = NEWPIPE_APPLICATION_ID_OLD
 
     defaultConfig {
-        applicationId = "app.youfreetube.next"
-        resValue("string", "app_name", "YouFreeTube 2")
+        applicationId = System.getProperty("youfreetubeId") ?: "app.youfreetube"
+        resValue("string", "app_name", "YouFreeTube")
         minSdk {
             version = release(NEWPIPE_VERSION_SDK_MIN)
         }
@@ -49,9 +49,9 @@ configure<ApplicationExtension> {
             version = release(NEWPIPE_VERSION_SDK_TARGET)
         }
 
-        versionCode = System.getProperty("versionCodeOverride")?.toInt() ?: NEWPIPE_VERSION_CODE
+        versionCode = System.getProperty("versionCodeOverride")?.toInt() ?: 2000
 
-        versionName = "2.0.0-stage1"
+        versionName = "2.0.0-stage2"
         System.getProperty("versionNameSuffix")?.let { versionNameSuffix = it }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

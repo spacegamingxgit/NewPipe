@@ -1,0 +1,1 @@
+java-lame, LGPL. Source: https://github.com/nwaldispuehl/java-lame
