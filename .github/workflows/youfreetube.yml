@@ -1,0 +1,32 @@
+name: YouFreeTube APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - youfreetube
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: 21
+          distribution: temurin
+          cache: gradle
+      # Keeps the same test signing key between builds, so new APKs install as updates
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: youfreetube-debug-keystore-v1
+      - name: Build APK
+        run: ./gradlew assembleContinuous --stacktrace -DskipFormatKtlint
+      - uses: actions/upload-artifact@v7
+        with:
+          name: YouFreeTube
+          path: app/build/outputs/apk/continuous/*.apk
