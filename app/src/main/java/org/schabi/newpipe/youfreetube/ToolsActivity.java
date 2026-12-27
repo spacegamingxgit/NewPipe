@@ -48,6 +48,17 @@ public final class ToolsActivity extends Activity {
         });
         page.addView(mp3);
 
+        Switch sponsors = new Switch(this);
+        sponsors.setText("Skip sponsor segments (SponsorBlock)");
+        sponsors.setTextSize(16);
+        sponsors.setChecked(prefs.getBoolean("skip_sponsors", true));
+        sponsors.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean on) {
+                prefs.edit().putBoolean("skip_sponsors", on).apply();
+            }
+        });
+        page.addView(sponsors);
+
         heading("Sleep timer");
         status = text("");
         timerButton("Pause in 15 minutes", 15);
@@ -64,7 +75,7 @@ public final class ToolsActivity extends Activity {
                 + "Download: tap Download, then choose video or audio. For MP3, choose an M4A audio format. "
                 + "MP3 files are saved in Music/YouFreeTube.\n\n"
                 + "Sleep timer: start your video or music, then pick a time above.\n\n"
-                + "YouFreeTube is based on NewPipe (GPLv3). MP3 encoding uses java-lame (LGPL).");
+                + "YouFreeTube is based on NewPipe (GPLv3). MP3 encoding uses java-lame (LGPL). Sponsor data from SponsorBlock, sponsor.ajay.app (CC BY-NC-SA 4.0).");
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFitsSystemWindows(true);

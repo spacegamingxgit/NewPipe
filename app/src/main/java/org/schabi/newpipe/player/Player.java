@@ -1009,6 +1009,12 @@ public final class Player implements PlaybackListener, Listener {
                                   final int bufferPercent) {
         if (isPrepared) {
             UIs.call(ui -> ui.onUpdateProgress(currentProgress, duration, bufferPercent));
+        getCurrentStreamInfo().ifPresent(info -> {
+            if (info.getServiceId() == 0) {
+                org.schabi.newpipe.youfreetube.SponsorSkipper.onProgress(
+                        context, info.getId(), currentProgress, this::seekTo);
+            }
+        });
             notifyProgressUpdateToListeners(currentProgress, duration, bufferPercent);
         }
     }
