@@ -417,5 +417,11 @@
             android:exported="false"
             android:label="YouFreeTube tools"
             android:theme="@android:style/Theme.Material.Light" />
+        <activity
+            android:name=".youfreetube.MusicActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:label="Music"
+            android:theme="@android:style/Theme.Material.Light" />
     </application>
 </manifest>

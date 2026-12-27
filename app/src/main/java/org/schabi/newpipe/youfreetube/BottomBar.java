@@ -53,6 +53,8 @@ public final class BottomBar extends FrameLayout {
             NavigationHelper.gotoMainFragment(fm);
             NavigationHelper.openSubscriptionFragment(fm);
         });
+        add(pill, "Music", R.drawable.ic_headset,
+                () -> activity.startActivity(new Intent(activity, MusicActivity.class)));
         add(pill, "Saved", R.drawable.ic_file_download,
                 () -> NavigationHelper.openDownloads(activity));
         add(pill, "Library", R.drawable.ic_bookmark, () -> {
